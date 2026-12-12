@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Connect</span></span></a>
+    <span class="top-note">STUDENT EVENTS PORTAL</span>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LEARN · CONNECT · GROW</div>
+      <h1>Make your next<br><span>campus experience</span> count.</h1>
+      <p>Register for a workshop, seminar or campus event. Complete the form below to reserve your place.</p>
+      <div class="intro-points">
+        <span>✓ Easy registration</span><span>✓ Instant confirmation</span><span>✓ Student-focused events</span>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <div class="form-heading">
+        <div>
+          <p class="section-kicker">CAMPUSCONNECT / REGISTRATION</p>
+          <h2>Student event registration</h2>
+          <p class="muted">Fields marked with <b>*</b> are required.</p>
+        </div>
+        <div class="form-icon" aria-hidden="true">✦</div>
+      </div>
+
+      <form id="registrationForm" action="api/submit.php" method="POST" novalidate>
+        <div class="form-section">
+          <h3><span>01</span> Personal details</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fullName">Full name <b>*</b></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required minlength="3">
+              <small class="error" id="fullNameError"></small>
+            </div>
+            <div class="field">
+              <label for="usn">USN / Student ID <b>*</b></label>
+              <input type="text" id="usn" name="usn" placeholder="e.g. 1XX24CS001" required>
+              <small class="error" id="usnError"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email address <b>*</b></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              <small class="error" id="emailError"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number <b>*</b></label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" required>
+              <small class="error" id="phoneError"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span>02</span> Academic details</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="department">Department <b>*</b></label>
+              <select id="department" name="department" required>
+                <option value="">Select department</option>
+                <option>Computer Science and Engineering</option>
+                <option>Information Science and Engineering</option>
+                <option>Electronics and Communication</option>
+                <option>Electrical and Electronics</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Other</option>
+              </select>
+              <small class="error" id="departmentError"></small>
+            </div>
+            <div class="field">
+              <label for="year">Year of study <b>*</b></label>
+              <select id="year" name="year" required>
+                <option value="">Select year</option>
+                <option>1st Year</option><option>2nd Year</option>
+                <option>3rd Year</option><option>4th Year</option>
+              </select>
+              <small class="error" id="yearError"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span>03</span> Event preferences</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="event">Choose an event <b>*</b></label>
+              <select id="event" name="event" required>
+                <option value="">Select an event</option>
+                <option>Web Development Bootcamp</option>
+                <option>AI and Machine Learning Workshop</option>
+                <option>Cybersecurity Awareness Seminar</option>
+                <option>Innovation and Startup Meetup</option>
+                <option>Project Exhibition</option>
+              </select>
+              <small class="error" id="eventError"></small>
+            </div>
+            <div class="field">
+              <label for="attendance">Mode of participation <b>*</b></label>
+              <select id="attendance" name="attendance" required>
+                <option value="">Select participation mode</option>
+                <option>In-person</option><option>Online</option>
+              </select>
+              <small class="error" id="attendanceError"></small>
+            </div>
+            <div class="field full">
+              <label for="comments">Additional requirements <span class="optional">(optional)</span></label>
+              <textarea id="comments" name="comments" rows="3" maxlength="300" placeholder="Anything the event team should know?"></textarea>
+              <div class="char-count"><span id="charCount">0</span>/300</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="declaration">
+          <input type="checkbox" id="declaration" name="declaration" value="Yes" required>
+          <label for="declaration">I confirm that the details provided above are correct and agree to follow the event guidelines. <b>*</b></label>
+        </div>
+        <small class="error declaration-error" id="declarationError"></small>
+
+        <div class="form-actions">
+          <button class="btn btn-reset" type="reset">Clear form</button>
+          <button class="btn btn-submit" type="submit">Submit registration <span>→</span></button>
+        </div>
+        <p class="submit-error" id="submitError"></p>
+        <p class="privacy-note">Your information is used only for event registration in this academic demo.</p>
+      </form>
+    </section>
+    <section class="result-card" id="result" style="display:none"></section>
+    <footer>© 2026 CampusConnect · Academic mini project</footer>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
