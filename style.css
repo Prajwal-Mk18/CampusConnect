@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+:root { --navy:#142b4a; --blue:#3569d4; --cyan:#70d5d0; --ink:#1e293b; --muted:#718096; --line:#e4eaf2; }
+body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:#f3f6fb; }
+.topbar { height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 max(6vw,24px); background:#fff; border-bottom:1px solid #e9eef5; }
+.brand { display:flex; align-items:center; gap:11px; color:var(--navy); font:800 19px Manrope,sans-serif; text-decoration:none; }
+.brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; color:white; background:var(--blue); font:800 19px Manrope; }
+.brand-light { font-weight:600; color:#6d7d94; }
+.top-note { color:#8290a4; font-size:10px; letter-spacing:2px; font-weight:700; }
+.page-wrap { width:min(1080px,90%); margin:0 auto; }
+.intro { padding:66px 0 36px; }
+.eyebrow,.section-kicker { font-size:10px; letter-spacing:2px; color:#5576b4; font-weight:700; }
+.eyebrow { display:flex; align-items:center; gap:9px; }
+.eyebrow-dot { width:7px; height:7px; border-radius:50%; background:#39b8aa; }
+h1 { margin:18px 0 13px; color:var(--navy); font:800 clamp(34px,5vw,53px)/1.12 Manrope,sans-serif; letter-spacing:-2px; }
+h1 span { color:var(--blue); }
+.intro>p { max-width:590px; color:#69798e; line-height:1.7; font-size:15px; }
+.intro-points { display:flex; flex-wrap:wrap; gap:22px; margin-top:23px; color:#52647c; font-size:12px; font-weight:600; }
+.intro-points span:first-letter { color:#1aa99a; }
+.form-card { background:white; border:1px solid #e8edf4; border-radius:18px; padding:38px 42px 30px; box-shadow:0 16px 45px rgba(27,54,91,.07); }
+.form-heading { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:25px; border-bottom:1px solid var(--line); }
+.section-kicker { margin:0 0 9px; font-size:9px; }
+h2 { margin:0; color:var(--navy); font:800 24px Manrope,sans-serif; letter-spacing:-.6px; }
+.muted { color:#8793a4; font-size:12px; margin:8px 0 0; }
+.muted b,.field label b,.declaration b { color:#e05b65; }
+.form-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:#edf3ff; color:var(--blue); font-size:22px; }
+.form-section { padding:27px 0 25px; border-bottom:1px solid var(--line); }
+h3 { display:flex; align-items:center; gap:12px; margin:0 0 20px; color:var(--navy); font:700 15px Manrope,sans-serif; }
+h3 span { color:#6c8bd0; font-size:11px; letter-spacing:1px; }
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; }
+.field { min-width:0; }
+.field.full { grid-column:1/-1; }
+.field label { display:block; margin-bottom:8px; color:#34445b; font-size:12px; font-weight:700; }
+.optional { color:#9aa5b4; font-weight:400; }
+input,select,textarea { width:100%; border:1px solid #dfe6ef; border-radius:8px; background:#fbfcfe; color:#26364c; padding:12px 13px; font:13px "DM Sans",sans-serif; outline:none; transition:.2s; }
+input,select { height:45px; }
+textarea { resize:vertical; min-height:86px; }
+input:focus,select:focus,textarea:focus { border-color:#7395e1; background:white; box-shadow:0 0 0 3px rgba(53,105,212,.09); }
+input::placeholder,textarea::placeholder { color:#a5afbd; }
+.error { display:block; min-height:14px; margin-top:5px; color:#d64d59; font-size:10px; }
+.char-count { text-align:right; color:#9aa5b4; font-size:10px; margin-top:3px; }
+.declaration { display:flex; align-items:flex-start; gap:10px; margin:24px 0 0; }
+.declaration input { width:16px; height:16px; flex:0 0 16px; margin:1px 0 0; accent-color:var(--blue); }
+.declaration label { color:#637187; font-size:11px; line-height:1.6; }
+.declaration-error { margin-left:26px; }
+.form-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:18px; }
+.btn { border:0; border-radius:8px; padding:13px 19px; font:700 12px "DM Sans"; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+.btn:hover { transform:translateY(-1px); }
+.btn-reset { color:#65748a; background:#f0f3f8; }
+.btn-submit { color:#fff; background:var(--blue); box-shadow:0 6px 14px rgba(53,105,212,.2); }
+.btn-submit span { padding-left:13px; font-size:17px; vertical-align:-1px; }
+.privacy-note { text-align:right; color:#9aa5b4; font-size:10px; margin:17px 0 0; }
+footer { padding:25px 0 35px; text-align:center; color:#98a3b2; font-size:10px; letter-spacing:.3px; }
+@media(max-width:650px) { .topbar { height:64px; } .top-note { font-size:8px; letter-spacing:1px; } .intro { padding:45px 0 27px; } .intro-points { gap:10px 17px; } .form-card { padding:26px 19px 23px; border-radius:13px; } .field-grid { grid-template-columns:1fr; gap:13px; } .field.full { grid-column:auto; } .form-heading { gap:10px; } h2 { font-size:20px; } .form-actions { flex-direction:column-reverse; } .btn { width:100%; } .privacy-note { text-align:center; line-height:1.5; } }
+
+/* Confirmation card (shown after AJAX submit) */
+.result-card{width:min(650px,100%);margin:0 auto 20px;background:#fff;border:1px solid #e5ebf3;border-radius:18px;padding:38px;box-shadow:0 16px 45px rgba(27,54,91,.07)}
+.status-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#e5f8f2;color:#159879;font-size:26px;margin-bottom:20px}
+.result-card h1{font-size:30px;letter-spacing:-1px;margin:0 0 10px}
+.result-card p{color:#718096;line-height:1.65;font-size:14px}
+.details{margin:24px 0;border-top:1px solid #e6ebf2}
+.detail{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #e6ebf2;font-size:13px}
+.detail span{color:#7a8798}.detail strong{text-align:right;color:#243750}
+.ref{display:inline-block;background:#edf3ff;color:#315fbd;padding:8px 12px;border-radius:7px;font-weight:700;letter-spacing:1px}
+.back{display:inline-block;margin-top:12px;text-decoration:none;color:#fff;background:#3569d4;padding:13px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.error-list{color:#b93e4a;line-height:1.9;font-size:14px}
+.submit-error{display:none;margin-top:14px;color:#b93e4a;font-size:13px;line-height:1.7}
+@media(max-width:550px){.result-card{padding:25px 19px}.detail{font-size:12px}}
